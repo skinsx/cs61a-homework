@@ -127,7 +127,6 @@ def sus_update(num_rolls, player_score, opponent_score, dice=six_sided):
     # BEGIN PROBLEM 4
     "*** YOUR CODE HERE ***"
     score = simple_update(num_rolls, player_score, opponent_score, dice)
-    print('DEBUG:','score=',score)
     score = sus_points(score)
     return score
     # END PROBLEM 4
