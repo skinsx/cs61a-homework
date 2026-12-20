@@ -14,6 +14,11 @@ def composite_identity(f, g):
     False
     """
     "*** YOUR CODE HERE ***"
+    def equal(x):
+        if f(g(x)) == g(f(x)):
+            return True
+        return False
+    return equal
 
 
 def sum_digits(y):
@@ -60,7 +65,15 @@ def count_cond(condition):
     8
     """
     "*** YOUR CODE HERE ***"
-
+    def func(n):
+        i = 1
+        count = 0
+        while i <= n:
+            if condition(n, i):
+                count += 1
+            i += 1
+        return count
+    return func
 
 def multiple(a, b):
     """Return the smallest number n that is a multiple of both a and b. 
@@ -71,6 +84,11 @@ def multiple(a, b):
     42
     """
     "*** YOUR CODE HERE ***"
+    start = max(a , b)
+    while not (start % a == 0 and start % b == 0):
+        start += 1
+    return start
+
 
 
 
@@ -89,7 +107,7 @@ def cycle(f1, f2, f3):
     5
     >>> add_one_then_double = my_cycle(2)
     >>> add_one_then_double(1)
-    4
+    4·
     >>> do_all_functions = my_cycle(3)
     >>> do_all_functions(2)
     9
@@ -101,4 +119,18 @@ def cycle(f1, f2, f3):
     19
     """
     "*** YOUR CODE HERE ***"
+    def g(n):
+        def h(x):
+            result = x
+            for i in range(n):
+                if i % 3 == 0:
+                    result = f1(result)
+                elif i % 3 == 1:
+                    result = f2(result)
+                else:
+                    result = f3(result)
+            return result
+        return h       
+    return g
+
 
