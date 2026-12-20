@@ -207,6 +207,10 @@ def always_roll(n):
 
     # BEGIN PROBLEM 6
     "*** YOUR CODE HERE ***"
+    def f(score, opponent_score):
+        return n
+    return f
+
     # END PROBLEM 6
 
 
@@ -239,6 +243,13 @@ def is_always_roll(strategy, goal=GOAL):
     """
     # BEGIN PROBLEM 7
     "*** YOUR CODE HERE ***"
+    many=strategy(0,0)
+    for i in range(goal):
+        for j in range(goal):
+            if strategy(i, j) != many:
+                return False
+    return True
+            
     # END PROBLEM 7
 
 
@@ -256,6 +267,12 @@ def make_averaged(original_function, times_called=1000):
 
     # BEGIN PROBLEM 8
     "*** YOUR CODE HERE ***"
+    def f(*args):
+        result = 0
+        for i in range(times_called):
+            result += original_function(*args)
+        return result / times_called
+    return f
     # END PROBLEM 8
 
 
@@ -269,6 +286,16 @@ def max_scoring_num_rolls(dice=six_sided, times_called=1000):
     """
     # BEGIN PROBLEM 9
     "*** YOUR CODE HERE ***"
+    flag = 1
+    max =  make_averaged(roll_dice, times_called)(1, dice)
+    for i in range(2, 11):
+        average =  make_averaged(roll_dice, times_called)(i, dice)
+        if max < average:
+            flag = i
+            max = average
+    return flag
+
+
     # END PROBLEM 9
 
 
@@ -314,7 +341,11 @@ def boar_strategy(score, opponent_score, threshold=11, num_rolls=6):
     points, and returns NUM_ROLLS otherwise. Ignore the Sus Fuss rule.
     """
     # BEGIN PROBLEM 10
-    return num_rolls  # Remove this line once implemented.
+    if boar_brawl(score, opponent_score) >= threshold:
+        return 0
+    else:
+        return num_rolls
+    
     # END PROBLEM 10
 
 
@@ -323,17 +354,29 @@ def sus_strategy(score, opponent_score, threshold=11, num_rolls=6):
     THRESHOLD points, and returns NUM_ROLLS otherwise. Consider both the Boar Brawl and
     Suss Fuss rules."""
     # BEGIN PROBLEM 11
-    return num_rolls  # Remove this line once implemented.
+    if sus_update(0, score, opponent_score) - score >= threshold:
+       return 0
+    else:
+        return num_rolls
     # END PROBLEM 11
 
 
 def final_strategy(score, opponent_score):
     """Write a brief description of your final strategy.
 
-    *** YOUR DESCRIPTION HERE ***
+   优化1：8.7是扔六下六面筛子的平均分，所以选择threshold为9
+   优化2：当得分接近满分时，降低风险
     """
     # BEGIN PROBLEM 12
-    return 6  # Remove this line once implemented.
+    if sus_update(0, score, opponent_score) - score >= 9 or sus_update(0, score, opponent_score) - score >= 100 - score:
+        return 0
+    if sus_update(1, score, opponent_score) - score >= 100 - score:
+        return 1
+    if sus_update(2, score, opponent_score) - score >= 100 - score:
+        return 2
+    return 6
+    
+    
     # END PROBLEM 12
 
 
