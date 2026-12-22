@@ -180,6 +180,17 @@ def count_dollars_upward(sum_needed):
     True
     """
     "*** YOUR CODE HERE ***"
+    def count_upward(sum_needed, bill):
+        if sum_needed == 0:
+            return 1
+        elif sum_needed < 0:
+            return 0
+        elif bill == None:
+            return 0
+        else:
+            return count_upward(sum_needed - bill, bill) + count_upward(sum_needed, next_larger_dollar(bill))
+
+    return count_upward(sum_needed, 1)
 
 
 def print_move(origin, destination):
