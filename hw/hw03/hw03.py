@@ -304,7 +304,7 @@ def contains(a, b):
     """
     if a == 0:
         return True
-    if a > 0:
+    if a > 0 and b == 0:
         return False
     if b % 10 == a % 10:
         return contains(a // 10, b // 10)
