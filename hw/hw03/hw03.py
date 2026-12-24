@@ -113,7 +113,8 @@ def next_smaller_dollar(bill):
 
 def count_dollars(sum_needed):
     """Return the number of ways to make change.
-
+    >>>1
+    1
     >>> count_dollars(15)  # 15 $1 bills, 10 $1 & 1 $5 bills, ... 1 $5 & 1 $10 bills
     6
     >>> count_dollars(10)  # 10 $1 bills, 5 $1 & 1 $5 bills, 2 $5 bills, 10 $1 bills
@@ -242,4 +243,71 @@ def make_anonymous_factorial():
     True
     """
     return 'YOUR_EXPRESSION_HERE'
+
+
+# ============================================================
+# Exam Practice 1: Fall 2017 MT1 Q4a — Digital（3 分）
+# ============================================================
+# 题目要求：
+# 实现 collapse(n)：n 是一个非负整数。
+# 返回去掉 n 中所有“与其右边紧邻数字相同”的数字后的结果，
+# 使得返回结果中没有相邻的相同数字。
+# 例如：collapse(12234441) 返回 12341。
+#
+# 本题为填空式递归题：请在下方空白处填写合适的表达式。
+
+def collapse(n):
+    """For non-negative N, the result of removing all digits that are equal
+    to the digit on their right, so that no adjacent digits are the same.
+
+    >>> collapse(1234)
+    1234
+    >>> collapse(12234441)
+    12341
+    >>> collapse(0)
+    0
+    >>> collapse(3)
+    3
+    >>> collapse(11200000013333)
+    12013
+    """
+    left, last = n // 10, n % 10
+    if left == 0:
+        return last
+    elif left % 10 == last:
+        return collapse(left)
+    else:
+        return collapse(left) * 10 + last
+
+
+# ============================================================
+# Exam Practice 2: Fall 2019 Final Q6b — Palindromes（4 分）
+# ============================================================
+# 题目要求：
+# 实现 contains(a, b)：a 和 b 都是非负整数。
+# 如果 a 的所有数字都能按原顺序出现在 b 的数字中（不必连续），
+# 则返回 True，否则返回 False。
+# 例如：contains(357, 12345678) 返回 True。
+#
+# 重要限制：不能使用 str、repr、list、tuple、[ 或 ]。
+# 本题为填空式递归题：请在下方空白处填写合适的表达式。
+
+def contains(a, b):
+    """Return whether the digits of a are contained in the digits of b.
+
+    >>> contains(357, 12345678)
+    True
+    >>> contains(753, 12345678)
+    False
+    >>> contains(357, 37)
+    False
+    """
+    if a == 0:
+        return True
+    if a > 0:
+        return False
+    if b % 10 == a % 10:
+        return contains(a // 10, b // 10)
+    else:
+        return contains(a, b//10)
 
