@@ -193,6 +193,26 @@ def count_dollars_upward(sum_needed):
 
     return count_upward(sum_needed, 1)
 
+def knapsack(weights, values, c):
+    """
+    >>> w = [2, 6, 3, 3]
+    >>> v = [1, 5, 3, 3]
+    >>> knapsack(w, v, 6)
+    6
+    """
+    "*** YOUR CODE HERE ***"
+    def helper(weights, values, left):
+        if len(weights) == 0:
+            return 0
+        elif weights[0] > left:    
+            return helper(weights[1:], values[1:], left)
+        else:
+            a = values[0] + helper(weights[1:], values[1:], left - weights[0])
+            b = helper(weights[1:], values[1:], left)
+            return max(a, b) 
+    return helper(weights, values, c)
+
+
 
 def print_move(origin, destination):
     """Print instructions to move a disk."""
@@ -227,6 +247,13 @@ def move_stack(num, start, end):
     """
     assert 1 <= start <= 3 and 1 <= end <= 3 and start != end, "Bad start/end"
     "*** YOUR CODE HERE ***"
+    if num == 1:
+        print_move(start, end)
+    else:
+        move_stack(num - 1, start, 6 - end - start)
+        move_stack(1, start, end)
+        move_stack(num - 1, 6 - end -start, end)
+
 
 
 from operator import sub, mul
@@ -242,7 +269,8 @@ def make_anonymous_factorial():
     ...     ['Assign', 'AnnAssign', 'AugAssign', 'NamedExpr', 'FunctionDef', 'Recursion'])
     True
     """
-    return 'YOUR_EXPRESSION_HERE'
+    return  (lambda f: lambda n: f(n,f))(lambda n, self: 1 if n == 1 else n * self(n - 1, self))
+   
 
 
 # ============================================================
@@ -311,3 +339,4 @@ def contains(a, b):
     else:
         return contains(a, b//10)
 
+ 
